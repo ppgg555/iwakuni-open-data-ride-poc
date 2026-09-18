@@ -1,0 +1,25 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# dependencies / build
+node_modules/
+dist/
+build/
+.cache/
+
+# downloaded or large source data
+# Source data should be reproducible from metadata and scripts where possible.
+data/source/*
+!data/source/README.md
+
+# generated data
+data/derived/*
+!data/derived/README.md
+
+# local env
+.env
+.env.*
+!.env.example
