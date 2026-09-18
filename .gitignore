@@ -5,6 +5,8 @@ Thumbs.db
 .idea/
 
 # dependencies / build
+__pycache__/
+*.pyc
 node_modules/
 dist/
 build/
@@ -14,10 +16,14 @@ build/
 # Source data should be reproducible from metadata and scripts where possible.
 data/source/*
 !data/source/README.md
+!data/source/*.meta.json
+*.zip
+*.7z
 
 # generated data
 data/derived/*
 !data/derived/README.md
+!data/derived/route-candidate*.geojson
 
 # local env
 .env

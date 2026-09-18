@@ -1,0 +1,28 @@
+{
+  "dataset_name": "基盤地図情報 数値標高モデル 5mメッシュ（DEM5A）",
+  "provider": "国土地理院",
+  "source_url": "https://service.gsi.go.jp/kiban/app/map/",
+  "documentation": "https://www.gsi.go.jp/kiban/",
+  "retrieved_date": null,
+  "license": "基盤地図情報利用約款（要同意・出典表示）",
+  "attribution": "国土地理院（https://www.gsi.go.jp/）",
+  "target_area": {
+    "description": "城山PoC暫定 bbox",
+    "bbox": {
+      "south": 34.158,
+      "west": 132.145,
+      "north": 34.175,
+      "east": 132.168
+    },
+    "second_meshes_dem5a": ["513211", "513221"]
+  },
+  "coverage_probe": {
+    "date": "2026-09-18",
+    "method": "scripts/probe_dem_coverage.py (GSI getelevation API)",
+    "primary_hsrc": "5m（レーザー）",
+    "elevation_sample_min_m": 7.6,
+    "elevation_sample_max_m": 251.6
+  },
+  "original_format": "FG-GML-*-DEM5A.zip (GML XML per 3rd mesh)",
+  "local_storage": "data/source/ に zip を置く場合は gitignore 対象。取得後に retrieved_date を更新すること。"
+}

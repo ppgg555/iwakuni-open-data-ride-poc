@@ -1,0 +1,21 @@
+{
+  "dataset_name": "OpenStreetMap highway ways (Shiroyama bbox extract)",
+  "provider": "OpenStreetMap contributors",
+  "source_url": "https://www.openstreetmap.org/",
+  "api": "Overpass API (https://overpass-api.de/api/interpreter)",
+  "retrieved_date": "2026-09-18",
+  "license": "Open Database License (ODbL) 1.0",
+  "attribution": "© OpenStreetMap contributors",
+  "target_area": {
+    "description": "岩国城・城山周辺（暫定 bbox）",
+    "bbox": {
+      "south": 34.158,
+      "west": 132.145,
+      "north": 34.175,
+      "east": 132.168
+    }
+  },
+  "filter": "way[highway] within bbox",
+  "original_format": "Overpass JSON (stored locally as data/derived/_osm_shiroyama_highways.json, gitignored)",
+  "reproduce": "python scripts/fetch_osm_highways.py"
+}
