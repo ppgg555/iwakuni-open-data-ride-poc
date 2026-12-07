@@ -1,0 +1,75 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ride_start",
+        "role": "ride_start",
+        "label": "乗車始点（候補1始端・山頂側広路）",
+        "elevation_m_dem5a": 13.0,
+        "primary_route": "route-candidate-01-summit-wide-road.geojson"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [132.158516, 34.168097]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "ride_end",
+        "role": "ride_end",
+        "label": "乗車終点（候補1終端・岩国城方面）",
+        "elevation_m_dem5a": 16.8,
+        "primary_route": "route-candidate-01-summit-wide-road.geojson"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [132.155369, 34.171518]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dismount_01_summit",
+        "role": "dismount_candidate",
+        "label": "下車候補: 山頂駅付近",
+        "elevation_m_dem5a": 13.0,
+        "note": "乗車始点と同一（TASK-006 までの仮置き）"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [132.158516, 34.168097]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dismount_02_castle",
+        "role": "dismount_candidate",
+        "label": "下車候補: 岩国城付近",
+        "elevation_m_dem5a": 10.9,
+        "note": "城参考座標"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [132.156194, 34.167722]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "dismount_03_midroute",
+        "role": "dismount_candidate",
+        "label": "下車候補: 主ルート中間",
+        "elevation_m_dem5a": 16.1,
+        "note": "候補1折れ線の中点付近"
+      },
+      "geometry": {
+        "type": "Point",
+        "coordinates": [132.1608026, 34.1694981]
+      }
+    }
+  ]
+}

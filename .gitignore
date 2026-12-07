@@ -27,6 +27,7 @@ web/terrain-spike/heights.bin
 data/derived/*
 !data/derived/README.md
 !data/derived/route-candidate*.geojson
+!data/derived/poc-area*.geojson
 !data/derived/shiroyama-dem5a-merged.meta.json
 !data/derived/shiroyama-dem5a-merged.geo.json
 

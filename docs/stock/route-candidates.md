@@ -14,9 +14,9 @@
 | 再取得 | `python scripts/fetch_osm_highways.py` → `python scripts/export_osm_ways_geojson.py` |
 | メタデータ | `data/source/osm-shiroyama-highways.meta.json` |
 
-## 暫定 bbox
+## PoC 対象範囲
 
-南西 34.158, 132.145 — 北東 34.175, 132.168（城山・岩国城周辺）。紅葉谷公園側の舗装登山道全体を1本のタグ付き way としては、この bbox 内では特定できていない。範囲拡大は TASK-003（PoCエリア確定）と合わせて行う。
+`docs/stock/poc-area.md` および `data/derived/poc-area-bbox.geojson` を正とする（南西 34.158, 132.145 — 北東 34.175, 132.168）。紅葉谷公園側の舗装登山道全体を1本のタグ付き way としては、この bbox 内では特定できていない。
 
 ## 候補1: 山頂広路（PoC主候補）
 
@@ -54,8 +54,7 @@
 - 名称タグ付きの「城山登山道」単位の way は、今回の extract では見つかっていない（無名の `unclassified` / `path` が主体）。
 - 2026年時点、紅葉谷公園から岩国城への登山道は市の告知どおり通行止めの可能性がある。PoCは仮想体験であり、現地通行状況の判断は Out of Scope。
 
-## 次ステップ（TASK-001 以降）
+## 次ステップ
 
-- TASK-003: bbox と始点・終点の確定
-- TASK-002: DEM で勾配・標高をルートに付与
-- TASK-005: 候補1を Three.js 等でルート追従のスパイクに使用
+- TASK-005: 候補1を Three.js 等でルート追従のスパイクに使用（始終点は `poc-area-scene-points.geojson`）
+- 勾配表現: `poc-area.md` の DEM 事実を踏まえ、必要なら候補2 区間の合成を検討（TASK-005 / flow）

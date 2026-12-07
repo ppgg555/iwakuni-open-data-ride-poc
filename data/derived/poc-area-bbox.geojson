@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "id": "poc_area_bbox",
+        "label": "岩国城山 PoC 対象範囲（TASK-003）",
+        "crs": "EPSG:4326",
+        "south": 34.158,
+        "west": 132.145,
+        "north": 34.175,
+        "east": 132.168,
+        "spec": "docs/stock/poc-area.md"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [132.145, 34.158],
+            [132.168, 34.158],
+            [132.168, 34.175],
+            [132.145, 34.175],
+            [132.145, 34.158]
+          ]
+        ]
+      }
+    }
+  ]
+}
