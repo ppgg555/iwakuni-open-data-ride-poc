@@ -20,10 +20,15 @@ data/source/*
 *.zip
 *.7z
 
+# browser spike binary (regenerate via dem_gml_to_geotiff.py)
+web/terrain-spike/heights.bin
+
 # generated data
 data/derived/*
 !data/derived/README.md
 !data/derived/route-candidate*.geojson
+!data/derived/shiroyama-dem5a-merged.meta.json
+!data/derived/shiroyama-dem5a-merged.geo.json
 
 # local env
 .env

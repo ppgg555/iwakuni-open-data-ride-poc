@@ -67,13 +67,24 @@
 | 表示 | 出典「国土地理院」および https://www.gsi.go.jp/ の明示（約款に準拠） |
 | 二次利用 | 約款・提供データの条件範囲内（改変時の取り扱いに注意） |
 
+## PoC 用変換（実施済み 2026-09-18）
+
+| 成果物 | パス |
+|---|---|
+| 統合 DEM（Float32） | `data/derived/shiroyama-dem5a-merged.tif`（Git 対象外・ローカル生成） |
+| 地理参照メタ | `data/derived/shiroyama-dem5a-merged.meta.json`, `.geo.json` |
+| 再現 | `pip install -r requirements-scripts.txt` → `python scripts/dem_gml_to_geotiff.py` |
+
+- 入力: `data/source/FG-GML-513211-DEM5A-20250620.zip`, `FG-GML-513221-DEM5A-20250620.zip`
+- 183 タイル（3 次メッシュ XML）を PoC bbox でクリップ・モザイク
+- クリップ後おおよそ **415×307 px**、標高 **約 4.3〜300 m**（有効セル）
+- 厳密 GeoTIFF タグは未付与。**`.geo.json` を georef の正**とする（TASK-004 で GDAL 化してもよい）
+
 ## PoC 用変換方針（TASK-004 以降）
 
 1. **正式経路（推奨）**  
-   - 基盤地図から DEM5A（上記 2 次メッシュ）を取得  
-   - GDAL / QGIS 等で GML → GeoTIFF（EPSG:4326 または PoC 用投影）  
-   - bbox でクリップ → 解像度を揃えた heightmap（例: Float32 2D 配列 + geotransform）  
-   - Three.js 等で `PlaneGeometry` / custom mesh に載せる  
+   - 上記 `shiroyama-dem5a-merged.tif` を heightmap として Three.js 地形に載せる  
+   - 必要なら GDAL で GeoTIFF タグ付きに再出力  
 
 2. **スパイク用の軽量経路**  
    - ルート頂点ごとに標高 API で Z を付与（量が少ないうちは可。**利用量・利用規約を確認**）  
@@ -83,8 +94,9 @@
    - GeoTIFF 完成後: ルート GeoJSON の各 `(lon, lat)` でバイリニアサンプル → `properties.elevation_m`  
    - 勾配: 連続点間の Δh / 水平距離  
 
-再現用スクリプト（調査）:
+再現用スクリプト:
 
+- `scripts/dem_gml_to_geotiff.py` — zip → 統合 GeoTIFF  
 - `scripts/probe_dem_coverage.py` — API で bbox の hsrc 集計  
 - `scripts/latlon_to_mesh.py` — メッシュコード  
 - `scripts/dem_meshes_for_bbox.py` — 要ダウンロード 2 次メッシュ一覧  

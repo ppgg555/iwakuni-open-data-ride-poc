@@ -3,7 +3,8 @@
   "provider": "国土地理院",
   "source_url": "https://service.gsi.go.jp/kiban/app/map/",
   "documentation": "https://www.gsi.go.jp/kiban/",
-  "retrieved_date": null,
+  "retrieved_date": "2026-09-18",
+  "product_date": "20250620",
   "license": "基盤地図情報利用約款（要同意・出典表示）",
   "attribution": "国土地理院（https://www.gsi.go.jp/）",
   "target_area": {
@@ -16,6 +17,18 @@
     },
     "second_meshes_dem5a": ["513211", "513221"]
   },
+  "local_files": [
+    {
+      "path": "data/source/FG-GML-513211-DEM5A-20250620.zip",
+      "bytes": 6224056,
+      "gml_xml_count": 85
+    },
+    {
+      "path": "data/source/FG-GML-513221-DEM5A-20250620.zip",
+      "bytes": 7850711,
+      "gml_xml_count": 98
+    }
+  ],
   "coverage_probe": {
     "date": "2026-09-18",
     "method": "scripts/probe_dem_coverage.py (GSI getelevation API)",
@@ -24,5 +37,5 @@
     "elevation_sample_max_m": 251.6
   },
   "original_format": "FG-GML-*-DEM5A.zip (GML XML per 3rd mesh)",
-  "local_storage": "data/source/ に zip を置く場合は gitignore 対象。取得後に retrieved_date を更新すること。"
+  "local_storage": "zip は gitignore 対象。原典は data/source/ に保持。"
 }
